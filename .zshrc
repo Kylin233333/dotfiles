@@ -69,11 +69,13 @@ export HOMEBREW_BREW_GIT_REMOTE="https://mirrors.tuna.tsinghua.edu.cn/git/homebr
 export HOMEBREW_CORE_GIT_REMOTE="https://mirrors.tuna.tsinghua.edu.cn/git/homebrew/homebrew-core.git"
 export HOMEBREW_API_DOMAIN="https://mirrors.tuna.tsinghua.edu.cn/homebrew-bottles/api"
 export HOMEBREW_BOTTLE_DOMAIN="https://mirrors.tuna.tsinghua.edu.cn/homebrew-bottles"
+# 规避 macOS 系统 curl 8.14.1 在 --fail --retry 下 HTTP 404 退出码为 0 的问题
+export HOMEBREW_CURL_RETRIES=0
 
 # Proxy
-export https_proxy=http://127.0.0.1:7890
-export http_proxy=http://127.0.0.1:7890
-export all_proxy=http://127.0.0.1:7892
+ export https_proxy=http://127.0.0.1:7892
+ export http_proxy=http://127.0.0.1:7892
+ export all_proxy=http://127.0.0.1:7892
 
 
 # dotfiles 裸仓库管理（~/.dotfiles，work-tree=$HOME）
@@ -82,3 +84,5 @@ alias dotfiles='/usr/bin/git --git-dir=$HOME/.dotfiles --work-tree=$HOME'
 # 一键同步：dotpush=保存配置改动，dotbrew=记录新装软件
 alias dotpush='$HOME/bin/dotpush'
 alias dotbrew='$HOME/bin/dotbrew'
+
+export PATH="$HOME/.local/bin:$PATH"

@@ -3,3 +3,5 @@
 [user]
 	name = Kylin233333
 	email = kylin62442@outlook.com
+[core]
+	excludesfile = ~/.gitignore_global
